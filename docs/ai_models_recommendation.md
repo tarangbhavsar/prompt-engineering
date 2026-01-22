@@ -7,42 +7,42 @@
 ## Available Models Overview
 
 ### Claude (Anthropic)
-| Model | Strength | Speed | Use Case |
-|-------|----------|-------|----------|
-| **Claude Opus 4.5** | 🏆 Best reasoning & quality | 🐢 Slower | Complex tasks, critical decisions |
-| **Claude Sonnet 4.5** | 🎯 Balanced quality & speed | ⚡ Fast | Day-to-day development |
-| **Claude Haiku 3.5** | 📝 Simple tasks | ⚡⚡ Fastest | Bulk operations, boilerplate |
+| Model | Strength | Speed | Context Window | Max Output | Use Case |
+|-------|----------|-------|----------------|------------|----------|
+| **Claude Opus 4.5** | 🏆 Best reasoning & quality | 🐢 Slower | 200K tokens | 32K tokens | Complex tasks, critical decisions |
+| **Claude Sonnet 4.5** | 🎯 Balanced quality & speed | ⚡ Fast | 200K tokens | 16K tokens | Day-to-day development |
+| **Claude Haiku 3.5** | 📝 Simple tasks | ⚡⚡ Fastest | 200K tokens | 8K tokens | Bulk operations, boilerplate |
 
 ### OpenAI GPT (Chat Models)
-| Model | Strength | Speed | Use Case |
-|-------|----------|-------|----------|
-| **GPT-5** | General purpose, conversation | 🚀 Fast | Explanations, discussions |
-| **GPT-5 mini** | Lightweight | ⚡⚡ Faster | Quick questions |
+| Model | Strength | Speed | Context Window | Max Output | Use Case |
+|-------|----------|-------|----------------|------------|----------|
+| **GPT-5** | General purpose, conversation | 🚀 Fast | 128K tokens | 16K tokens | Explanations, discussions |
+| **GPT-5 mini** | Lightweight | ⚡⚡ Faster | 128K tokens | 8K tokens | Quick questions |
 
 ### OpenAI Codex (Code Completion)
-| Model | Strength | Speed | Use Case |
-|-------|----------|-------|----------|
-| **GPT-5.2-Codex** | 🆕 Latest & best quality | 🚀 Fast | Production code |
-| **GPT-5.1-Codex-Max** | Large context window | 🏃 Moderate | Complex algorithms, cross-file patterns |
-| **GPT-5.1-Codex** | Standard code generation | 🚀 Fast | General development |
-| **GPT-5.1-Codex-Mini** | Quick completions | ⚡⚡ Fastest | Simple patterns, autocomplete |
+| Model | Strength | Speed | Context Window | Max Output | Use Case |
+|-------|----------|-------|----------------|------------|----------|
+| **GPT-5.2-Codex** | 🆕 Latest & best quality | 🚀 Fast | 128K tokens | 16K tokens | Production code |
+| **GPT-5.1-Codex-Max** | Large context window | 🏃 Moderate | 256K tokens | 32K tokens | Complex algorithms, cross-file patterns |
+| **GPT-5.1-Codex** | Standard code generation | 🚀 Fast | 64K tokens | 8K tokens | General development |
+| **GPT-5.1-Codex-Mini** | Quick completions | ⚡⚡ Fastest | 32K tokens | 4K tokens | Simple patterns, autocomplete |
 
 ### OpenAI Reasoning (o-series)
-| Model | Strength | Speed | Use Case |
-|-------|----------|-------|----------|
-| **o3** | Deep multi-step reasoning | 🐢 Slow | Complex debugging, algorithm design |
-| **o4-mini** | Balanced reasoning | 🚀 Fast | Moderate complexity problems |
+| Model | Strength | Speed | Context Window | Max Output | Use Case |
+|-------|----------|-------|----------------|------------|----------|
+| **o3** | Deep multi-step reasoning | 🐢 Slow | 200K tokens | 100K tokens | Complex debugging, algorithm design |
+| **o4-mini** | Balanced reasoning | 🚀 Fast | 128K tokens | 64K tokens | Moderate complexity problems |
 
 ### Google Gemini
-| Model | Strength | Speed | Use Case |
-|-------|----------|-------|----------|
-| **Gemini 3 Pro** | Multimodal (code + images) | 🏃 Moderate | UI mockups, diagrams |
-| **Gemini 3 Flash** | Cost-efficient | ⚡⚡ Fastest | Quick tasks, high volume |
+| Model | Strength | Speed | Context Window | Max Output | Use Case |
+|-------|----------|-------|----------------|------------|----------|
+| **Gemini 3 Pro** | Multimodal (code + images) | 🏃 Moderate | 1M tokens | 32K tokens | UI mockups, diagrams |
+| **Gemini 3 Flash** | Cost-efficient | ⚡⚡ Fastest | 1M tokens | 16K tokens | Quick tasks, high volume |
 
 ### xAI
-| Model | Strength | Speed | Use Case |
-|-------|----------|-------|----------|
-| **Grok Code Fast 1** | Speed (currently free) | ⚡⚡ Fastest | Quick code while promo lasts |
+| Model | Strength | Speed | Context Window | Max Output | Use Case |
+|-------|----------|-------|----------------|------------|----------|
+| **Grok Code Fast 1** | Speed (currently free) | ⚡⚡ Fastest | 128K tokens | 16K tokens | Quick code while promo lasts |
 
 ---
 
