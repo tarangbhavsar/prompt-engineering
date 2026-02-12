@@ -10,20 +10,25 @@
 ### Claude (Anthropic)
 | Model | Strength | Speed | Context Window | Max Output | Use Case |
 |-------|----------|-------|----------------|------------|----------|
-| **Claude Opus 4.5** | 🏆 Best reasoning & quality | 🐢 Slower | 200K tokens | 32K tokens | Complex tasks, critical decisions |
+| **Claude Opus 4.6** 🆕 | 🏆 Best reasoning & quality | 🐢 Slower | 200K tokens (1M beta) | 128K tokens | Complex tasks, critical decisions, agentic workflows |
+| **Claude Opus 4.5** | 🏅 Strong reasoning | 🐢 Slower | 200K tokens | 32K tokens | Complex tasks, critical decisions |
 | **Claude Sonnet 4.5** | 🎯 Balanced quality & speed | ⚡ Fast | 200K tokens | 16K tokens | Day-to-day development |
 | **Claude Haiku 3.5** | 📝 Simple tasks | ⚡⚡ Fastest | 200K tokens | 8K tokens | Bulk operations, boilerplate |
 
 ### OpenAI GPT (Chat Models)
 | Model | Strength | Speed | Context Window | Max Output | Use Case |
 |-------|----------|-------|----------------|------------|----------|
-| **GPT-5** | General purpose, conversation | 🚀 Fast | 128K tokens | 16K tokens | Explanations, discussions |
+| ~~**GPT-5**~~ ⚠️ | ~~General purpose, conversation~~ | ~~🚀 Fast~~ | ~~128K tokens~~ | ~~16K tokens~~ | ~~Explanations, discussions~~ |
 | **GPT-5 mini** | Lightweight | ⚡⚡ Faster | 128K tokens | 8K tokens | Quick questions |
+
+> [!WARNING]
+> **GPT-5** is deprecated as of Feb 17, 2026. Use **GPT-5.2** as a replacement for general chat needs.
 
 ### OpenAI Codex (Code Completion)
 | Model | Strength | Speed | Context Window | Max Output | Use Case |
 |-------|----------|-------|----------------|------------|----------|
-| **GPT-5.2-Codex** | 🆕 Latest & best quality | 🚀 Fast | 128K tokens | 16K tokens | Production code |
+| **GPT-5.3-Codex** 🆕 | 🆕 Latest, agentic coding | 🏃 Moderate | 400K tokens | 128K tokens | Complex agentic code, large-scale refactoring |
+| **GPT-5.2-Codex** | Best quality standard Codex | 🚀 Fast | 128K tokens | 16K tokens | Production code |
 | **GPT-5.1-Codex-Max** | Large context window | 🏃 Moderate | 256K tokens | 32K tokens | Complex algorithms, cross-file patterns |
 | **GPT-5.1-Codex** | Standard code generation | 🚀 Fast | 64K tokens | 8K tokens | General development |
 | **GPT-5.1-Codex-Mini** | Quick completions | ⚡⚡ Fastest | 32K tokens | 4K tokens | Simple patterns, autocomplete |
@@ -42,10 +47,11 @@
 
 | Mode | Primary Model | Alternative |
 |------|---------------|-------------|
-| **Chat/Agent** | **Claude Opus 4.5** | GPT-5 |
+| **Chat/Agent** | **Claude Opus 4.6** | Claude Opus 4.5, GPT-5.2 |
 
-**Why Opus?**
+**Why Opus 4.6?**
 - Superior understanding of complex business requirements
+- 128K output allows extremely detailed requirement specifications
 - Better at identifying edge cases and ambiguities
 - Excellent at asking clarifying questions
 
@@ -55,12 +61,13 @@
 
 | Mode | Primary Model | Alternative |
 |------|---------------|-------------|
-| **Chat/Agent** | **Claude Opus 4.5** | GPT-5 |
+| **Chat/Agent** | **Claude Opus 4.6** | Claude Opus 4.5, GPT-5.2 |
 
-**Why Opus?**
+**Why Opus 4.6?**
 - Deep reasoning for architectural decisions
 - Understands system-wide implications
 - Best at weighing trade-offs
+- 1M context (beta) for analyzing large existing codebases
 
 ---
 
@@ -79,7 +86,7 @@
 #### Complex Code (algorithms, multi-file)
 | Mode | Primary Model | Inline Completion |
 |------|---------------|-------------------|
-| **Chat** | Claude Sonnet 4.5 | GPT-5.2-Codex or GPT-5.1-Codex-Max |
+| **Chat** | Claude Sonnet 4.5 | GPT-5.3-Codex or GPT-5.2-Codex |
 
 **Why Sonnet for Chat?**
 - Best balance of speed and quality
@@ -91,18 +98,24 @@
 - Pattern recognition across codebase
 - Faster autocomplete experience
 
+**Why GPT-5.3-Codex for complex code?**
+- 400K context window for massive codebases
+- 128K output for large-scale refactoring
+- Designed for agentic code workflows
+
 ---
 
 ### 4. Code Review
 
 | Mode | Primary Model | Alternative |
 |------|---------------|-------------|
-| **Chat/Agent** | **Claude Opus 4.5** | Claude Sonnet 4.5 |
+| **Chat/Agent** | **Claude Opus 4.6** | Claude Opus 4.5, Claude Sonnet 4.5 |
 
-**Why Opus?**
+**Why Opus 4.6?**
 - Thorough analysis of code quality
 - Better at security vulnerability detection
 - Understands subtle bugs and edge cases
+- 128K output allows comprehensive review reports
 
 ---
 
@@ -117,7 +130,7 @@
 #### Integration Testing
 | Mode | Primary Model | Alternative |
 |------|---------------|-------------|
-| **Chat** | Claude Sonnet 4.5 | GPT-5 |
+| **Chat** | Claude Sonnet 4.5 | GPT-5.2 |
 
 **Why Sonnet?**
 - Good at understanding test coverage needs
@@ -130,7 +143,7 @@
 
 | Mode | Primary Model | Alternative |
 |------|---------------|-------------|
-| **Chat/Agent** | **o3** | Claude Opus 4.5, o4-mini |
+| **Chat/Agent** | **o3** | Claude Opus 4.6, o4-mini |
 
 **Why o3?**
 - Designed for multi-step reasoning
@@ -160,7 +173,7 @@
 
 | Mode | Primary Model | Alternative |
 |------|---------------|-------------|
-| **Chat** | Claude Sonnet 4.5 | GPT-5 |
+| **Chat** | Claude Sonnet 4.5 | GPT-5.2 |
 | **Inline** | GPT-5.1-Codex | - |
 
 ---
@@ -169,12 +182,12 @@
 
 | SDLC Phase | Chat/Agent | Inline Completion | Reasoning Needed |
 |------------|------------|-------------------|------------------|
-| **Requirements** | Claude Opus 4.5 | - | High |
-| **Design** | Claude Opus 4.5 | - | High |
+| **Requirements** | Claude Opus 4.6 | - | High |
+| **Design** | Claude Opus 4.6 | - | High |
 | **Implementation (simple)** | Claude Sonnet 4.5 | GPT-5.1-Codex-Mini | Low |
 | **Implementation (standard)** | Claude Sonnet 4.5 | GPT-5.1-Codex | Medium |
-| **Implementation (complex)** | Claude Sonnet 4.5 | GPT-5.2-Codex | Medium |
-| **Code Review** | Claude Opus 4.5 | - | High |
+| **Implementation (complex)** | Claude Sonnet 4.5 | GPT-5.3-Codex | Medium |
+| **Code Review** | Claude Opus 4.6 | - | High |
 | **Unit Testing** | Claude Sonnet 4.5 | GPT-5.1-Codex | Medium |
 | **Integration Testing** | Claude Sonnet 4.5 | - | Medium |
 | **Debugging** | o3 | - | Very High |
@@ -193,14 +206,14 @@ flowchart TD
     Q1 -->|No| Q3{Code completion?}
     
     Q2 -->|Yes| o3[o3]
-    Q2 -->|No| Opus[Claude Opus 4.5]
+    Q2 -->|No| Opus[Claude Opus 4.6]
     
     Q3 -->|Yes| Q4{Complexity?}
     Q3 -->|No| Q5{Speed priority?}
     
     Q4 -->|Simple| CodexMini[GPT-5.1-Codex-Mini]
     Q4 -->|Standard| Codex[GPT-5.1-Codex]
-    Q4 -->|Complex| Codex52[GPT-5.2-Codex]
+    Q4 -->|Complex| Codex53[GPT-5.3-Codex]
     
     Q5 -->|Yes| Haiku[Claude Haiku 3.5]
     Q5 -->|No| Sonnet[Claude Sonnet 4.5]
@@ -214,16 +227,16 @@ flowchart TD
 ```
 Quality ◄────────────────────────────► Speed
 
-Claude Opus 4.5 ── Claude Sonnet 4.5 ── Claude Haiku 3.5
-      │                   │
-     GPT-5           GPT-5 mini
+Claude Opus 4.6 ── Claude Opus 4.5 ── Claude Sonnet 4.5 ── Claude Haiku 3.5
+                                             │
+                                         GPT-5 mini
 ```
 
 ### For Inline Completion
 ```
 Quality ◄────────────────────────────► Speed
 
-GPT-5.2-Codex ── GPT-5.1-Codex-Max ── GPT-5.1-Codex ── GPT-5.1-Codex-Mini
+GPT-5.3-Codex ── GPT-5.2-Codex ── GPT-5.1-Codex-Max ── GPT-5.1-Codex ── GPT-5.1-Codex-Mini
 ```
 
 ### For Reasoning Tasks
@@ -237,18 +250,36 @@ Depth ◄───────────────────────�
 
 ## Best Practices
 
-1. **Use Claude Opus 4.5** for critical decisions - requirements, architecture, code reviews
+1. **Use Claude Opus 4.6** for critical decisions - requirements, architecture, code reviews
 2. **Use Claude Sonnet 4.5** for day-to-day development - best value
 3. **Use Codex models** for inline completion - they're optimized for it
-4. **Use o3** for debugging complex issues - unmatched reasoning
-5. **Use Haiku** for bulk, repetitive tasks - fast and efficient
-6. **Switch models mid-conversation** based on task complexity
+4. **Use GPT-5.3-Codex** for complex agentic coding with large codebases
+5. **Use o3** for debugging complex issues - unmatched reasoning
+6. **Use Haiku** for bulk, repetitive tasks - fast and efficient
+7. **Switch models mid-conversation** based on task complexity
+
+---
+
+## Deprecated Models ❌
+
+> [!CAUTION]
+> The following models were **deprecated on Feb 17, 2026** and are no longer available:
+
+| Deprecated Model | Recommended Replacement |
+|------------------|------------------------|
+| ~~Claude Opus 4.1~~ | Claude Opus 4.5 or Claude Opus 4.6 |
+| ~~GPT-5~~ | GPT-5.2 |
+| ~~GPT-5-Codex~~ | GPT-5.1-Codex |
 
 ---
 
 ## Version Notes
 
-- **Last Updated**: January 2026
-- **Models Scheduled for Deprecation (Feb 17, 2026)**:
-  - GPT-5 → Use GPT-5.2
-  - Claude Opus 4.1 → Use Claude Opus 4.5
+- **Last Updated**: February 2026
+- **New Models Added (Feb 2026)**:
+  - Claude Opus 4.6 (GA: Feb 5, 2026)
+  - GPT-5.3-Codex (GA: Feb 9, 2026)
+- **Models Deprecated (Feb 17, 2026)**:
+  - ~~GPT-5~~ → Use GPT-5.2
+  - ~~GPT-5-Codex~~ → Use GPT-5.1-Codex
+  - ~~Claude Opus 4.1~~ → Use Claude Opus 4.5 / 4.6
